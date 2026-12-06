@@ -1,44 +1,1066 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>DevOps Capstone Project</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            text-align: center;
-            padding-top: 100px;
-        }
-        .box {
-            background: #1e293b;
-            padding: 40px;
-            margin: auto;
-            width: 60%;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.4);
-        }
-        h1 {
-            color: #38bdf8;
-        }
-        h2 {
-            color: #22c55e;
-        }
-        p {
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shreenivas Dusa | DevSecOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#040d0f;
+  --bg2:#070f12;
+  --bg3:#0b161a;
+  --cyan:#00ffd5;
+  --cyan2:#00c9a7;
+  --green:#39ff80;
+  --orange:#ff6b35;
+  --red:#ff3355;
+  --text:#c8d8db;
+  --text2:#7a9da6;
+  --text3:#3a5c66;
+  --border:#0e2a30;
+  --card:#08181d;
+  --glow:0 0 20px rgba(0,255,213,0.15);
+  --glow2:0 0 40px rgba(0,255,213,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  overflow-x:hidden;
+  cursor:none;
+}
+/* CUSTOM CURSOR */
+.cursor{
+  position:fixed;width:8px;height:8px;
+  background:var(--cyan);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.1s ease;
+  box-shadow:0 0 15px var(--cyan),0 0 30px rgba(0,255,213,0.4);
+}
+.cursor-ring{
+  position:fixed;width:32px;height:32px;
+  border:1px solid rgba(0,255,213,0.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.15s ease, width 0.2s ease, height 0.2s ease;
+}
+/* CANVAS BACKGROUND */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.4;}
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:rgba(4,13,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,255,213,0.08);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:800;
+  color:var(--cyan);letter-spacing:0.05em;
+  text-decoration:none;
+}
+.nav-logo span{color:var(--text2);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  color:var(--text2);text-decoration:none;
+  font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+  transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--cyan);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-links a:hover::after{width:100%;}
+.nav-status{
+  display:flex;align-items:center;gap:0.6rem;
+  font-size:0.65rem;color:var(--text2);
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px var(--green);}50%{opacity:0.4;box-shadow:none;}}
+/* SECTIONS WRAPPER */
+main{position:relative;z-index:1;}
+section{min-height:100vh;padding:8rem 4rem;}
+/* HERO */
+#hero{
+  display:flex;flex-direction:column;justify-content:center;
+  padding-top:10rem;padding-bottom:4rem;min-height:100vh;
+  position:relative;
+}
+.hero-label{
+  font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.hero-label::before{content:'//';color:var(--text3);}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:800;line-height:0.9;
+  color:#fff;margin-bottom:1.2rem;
+  letter-spacing:-0.02em;
+}
+.hero-name .accent{
+  -webkit-text-stroke:2px var(--cyan);
+  color:transparent;
+}
+.hero-title{
+  font-size:clamp(0.9rem,2vw,1.2rem);
+  color:var(--text2);margin-bottom:2.5rem;
+  font-weight:300;
+}
+.hero-title .tag{
+  display:inline-block;
+  background:rgba(0,255,213,0.08);
+  border:1px solid rgba(0,255,213,0.2);
+  color:var(--cyan);padding:0.25rem 0.75rem;
+  border-radius:2px;font-size:0.75rem;
+  margin:0.2rem;
+}
+.terminal-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:2px solid var(--cyan);
+  border-radius:4px;
+  padding:1.5rem;max-width:600px;
+  margin-bottom:3rem;
+  position:relative;overflow:hidden;
+}
+.terminal-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:scanline 3s linear infinite;
+}
+@keyframes scanline{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.term-header{
+  display:flex;gap:0.4rem;margin-bottom:1rem;align-items:center;
+}
+.dot-r{width:10px;height:10px;border-radius:50%;background:#ff5f56;}
+.dot-y{width:10px;height:10px;border-radius:50%;background:#ffbd2e;}
+.dot-g{width:10px;height:10px;border-radius:50%;background:#27c93f;}
+.term-path{font-size:0.65rem;color:var(--text3);margin-left:auto;}
+.term-line{font-size:0.78rem;line-height:2;color:var(--text2);}
+.term-line .cmd{color:var(--cyan);}
+.term-line .val{color:var(--green);}
+.term-line .cmt{color:var(--text3);}
+.cursor-blink{
+  display:inline-block;width:8px;height:14px;
+  background:var(--cyan);animation:blink 1s step-end infinite;
+  vertical-align:middle;margin-left:2px;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 1.8rem;border-radius:2px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;letter-spacing:0.1em;
+  text-transform:uppercase;text-decoration:none;
+  cursor:none;transition:all 0.3s;
+}
+.btn-primary{
+  background:var(--cyan);color:var(--bg);
+  border:1px solid var(--cyan);font-weight:700;
+}
+.btn-primary:hover{
+  background:transparent;color:var(--cyan);
+  box-shadow:var(--glow);
+}
+.btn-secondary{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border);
+}
+.btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);}
+.hero-stats{
+  position:absolute;right:4rem;bottom:8rem;
+  display:flex;flex-direction:column;gap:2rem;
+}
+.stat-item{text-align:right;}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:2.5rem;font-weight:800;
+  color:var(--cyan);line-height:1;
+}
+.stat-label{font-size:0.6rem;color:var(--text3);letter-spacing:0.15em;text-transform:uppercase;}
+/* DIVIDER */
+.section-header{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-bottom:4rem;
+}
+.section-num{
+  font-size:0.65rem;color:var(--text3);letter-spacing:0.2em;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;color:#fff;
+}
+.section-line{
+  flex:1;height:1px;
+  background:linear-gradient(90deg,var(--border),transparent);
+}
+/* ABOUT */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-text p{
+  font-size:0.85rem;line-height:2;color:var(--text2);
+  margin-bottom:1.2rem;
+}
+.about-text .highlight{color:var(--cyan);}
+.about-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:2rem;position:relative;overflow:hidden;
+}
+.about-card::after{
+  content:'';position:absolute;top:-50%;right:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle,rgba(0,255,213,0.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.pipeline{display:flex;flex-direction:column;gap:0;}
+.pipe-step{
+  display:flex;align-items:center;gap:1rem;
+  padding:0.8rem 0;position:relative;
+}
+.pipe-step:not(:last-child)::after{
+  content:'';position:absolute;
+  left:12px;top:calc(50% + 12px);
+  width:1px;height:calc(100% - 8px);
+  background:linear-gradient(to bottom,var(--cyan),var(--border));
+}
+.pipe-icon{
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(0,255,213,0.1);
+  border:1px solid rgba(0,255,213,0.3);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:0.65rem;color:var(--cyan);
+  font-weight:700;
+}
+.pipe-text .pipe-name{font-size:0.75rem;color:var(--text);font-weight:500;}
+.pipe-text .pipe-sub{font-size:0.65rem;color:var(--text3);}
+/* SKILLS */
+#skills{min-height:auto;padding:5rem 4rem;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:1.5rem;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.skill-card:hover{border-color:rgba(0,255,213,0.3);transform:translateY(-4px);}
+.skill-card-top{
+  display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;
+}
+.skill-icon{
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.skill-cat{font-size:0.7rem;color:var(--cyan);letter-spacing:0.15em;text-transform:uppercase;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.skill-tag{
+  background:rgba(0,255,213,0.05);
+  border:1px solid rgba(0,255,213,0.12);
+  color:var(--text2);padding:0.2rem 0.6rem;
+  border-radius:2px;font-size:0.65rem;
+  transition:all 0.2s;
+}
+.skill-tag:hover{background:rgba(0,255,213,0.1);color:var(--cyan);}
+/* EXPERIENCE */
+#experience{min-height:auto;padding:5rem 4rem;}
+.exp-timeline{position:relative;padding-left:2rem;}
+.exp-timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--cyan),var(--border),transparent);
+}
+.exp-item{
+  position:relative;margin-bottom:4rem;
+  padding-left:2rem;
+}
+.exp-dot{
+  position:absolute;left:-2.4rem;top:0.4rem;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--cyan);background:var(--bg);
+  box-shadow:0 0 10px rgba(0,255,213,0.5);
+}
+.exp-date{
+  font-size:0.65rem;color:var(--cyan);
+  letter-spacing:0.15em;margin-bottom:0.5rem;
+  text-transform:uppercase;
+}
+.exp-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.2rem;
+}
+.exp-company{font-size:0.75rem;color:var(--text2);margin-bottom:1rem;}
+.exp-company .via{color:var(--text3);}
+.exp-bullets{list-style:none;}
+.exp-bullets li{
+  font-size:0.78rem;line-height:1.9;color:var(--text2);
+  padding-left:1.2rem;position:relative;margin-bottom:0.4rem;
+}
+.exp-bullets li::before{
+  content:'▸';position:absolute;left:0;color:var(--cyan);
+}
+.exp-tag{
+  display:inline-block;
+  background:rgba(57,255,128,0.08);
+  border:1px solid rgba(57,255,128,0.2);
+  color:var(--green);padding:0.15rem 0.5rem;
+  border-radius:2px;font-size:0.6rem;
+  margin-right:0.4rem;margin-top:0.5rem;
+}
+/* METRICS ROW */
+.metrics-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:2rem;margin-bottom:4rem;
+}
+.metric-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.metric-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--cyan);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s;
+}
+.metric-card:hover::before{transform:scaleX(1);}
+.metric-val{
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;font-weight:800;color:var(--cyan);
+}
+.metric-desc{font-size:0.65rem;color:var(--text3);margin-top:0.3rem;line-height:1.6;}
+/* EDUCATION & CERTS */
+#education{min-height:auto;padding:5rem 4rem;}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:1.5rem;
+  transition:border-color 0.3s;
+}
+.edu-card:hover{border-color:rgba(0,255,213,0.2);}
+.edu-year{font-size:0.65rem;color:var(--cyan);letter-spacing:0.15em;margin-bottom:0.5rem;}
+.edu-degree{font-size:0.85rem;font-weight:500;color:#fff;margin-bottom:0.3rem;line-height:1.4;}
+.edu-inst{font-size:0.7rem;color:var(--text2);}
+.cert-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:1.5rem;
+  border-left:2px solid var(--orange);
+  transition:all 0.3s;
+}
+.cert-card:hover{transform:translateX(4px);}
+.cert-name{font-size:0.8rem;font-weight:500;color:#fff;margin-bottom:0.3rem;}
+.cert-issuer{font-size:0.65rem;color:var(--text3);}
+/* RESUME DOWNLOAD */
+#resume{
+  min-height:60vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:6rem 4rem;background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+#resume::before{
+  content:'';position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,213,0.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.resume-label{
+  font-size:0.65rem;color:var(--cyan);letter-spacing:0.3em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.resume-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:800;
+  color:#fff;margin-bottom:1rem;line-height:1.1;
+}
+.resume-sub{font-size:0.8rem;color:var(--text2);margin-bottom:3rem;max-width:500px;line-height:1.8;}
+.resume-url-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  max-width:600px;width:100%;margin:0 auto 2rem;
+}
+.url-label{font-size:0.65rem;color:var(--text3);white-space:nowrap;}
+#resume-url{
+  background:transparent;border:none;outline:none;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;color:var(--cyan);flex:1;
+  width:100%;
+}
+.url-edit-btn{
+  background:rgba(0,255,213,0.08);border:1px solid rgba(0,255,213,0.2);
+  color:var(--cyan);padding:0.3rem 0.8rem;border-radius:2px;
+  font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+  cursor:none;transition:all 0.2s;white-space:nowrap;
+}
+.url-edit-btn:hover{background:rgba(0,255,213,0.15);}
+.download-btn{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  background:var(--cyan);color:var(--bg);
+  padding:1rem 2.5rem;border-radius:2px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.8rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;cursor:none;
+  transition:all 0.3s;
+  border:2px solid var(--cyan);
+}
+.download-btn:hover{
+  background:transparent;color:var(--cyan);
+  box-shadow:0 0 40px rgba(0,255,213,0.2);
+}
+.download-btn svg{width:16px;height:16px;}
+.s3-note{
+  margin-top:1.5rem;font-size:0.65rem;color:var(--text3);
+  max-width:500px;line-height:1.8;
+}
+.s3-note code{color:var(--text2);}
+/* CONTACT / FOOTER */
+footer{
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  padding:4rem;
+  display:grid;grid-template-columns:1fr auto;
+  gap:2rem;align-items:center;
+}
+.footer-info .name{
+  font-family:'Syne',sans-serif;
+  font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:0.3rem;
+}
+.footer-info .role{font-size:0.7rem;color:var(--text3);}
+.footer-links{display:flex;flex-direction:column;gap:0.6rem;text-align:right;}
+.footer-links a{
+  font-size:0.72rem;color:var(--text2);text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--cyan);}
+.footer-copy{
+  grid-column:1/-1;font-size:0.6rem;
+  color:var(--text3);border-top:1px solid var(--border);
+  padding-top:2rem;display:flex;justify-content:space-between;
+}
+/* SCROLL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+/* GLITCH TEXT */
+.glitch{position:relative;}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;top:0;left:0;width:100%;height:100%;
+}
+.glitch::before{
+  color:var(--red);clip-path:polygon(0 0,100% 0,100% 35%,0 35%);
+  animation:glitch1 4s infinite;
+}
+.glitch::after{
+  color:var(--cyan);clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);
+  animation:glitch2 4s infinite;
+}
+@keyframes glitch1{
+  0%,90%,100%{transform:none;opacity:0;}
+  91%{transform:translate(-3px,0);opacity:0.8;}
+  92%{transform:translate(3px,0);opacity:0.8;}
+  93%{transform:none;opacity:0;}
+}
+@keyframes glitch2{
+  0%,93%,100%{transform:none;opacity:0;}
+  94%{transform:translate(3px,0);opacity:0.8;}
+  95%{transform:translate(-3px,0);opacity:0.8;}
+  96%{transform:none;opacity:0;}
+}
+/* GRID OVERLAY */
+.grid-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background-image:
+    linear-gradient(rgba(0,255,213,0.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,213,0.015) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+/* SECTION BG NUMBERS */
+.sec-bg-num{
+  position:absolute;right:4rem;top:50%;transform:translateY(-50%);
+  font-family:'Syne',sans-serif;font-size:12rem;font-weight:800;
+  color:rgba(0,255,213,0.02);line-height:1;pointer-events:none;
+  letter-spacing:-0.05em;
+}
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  section{padding:6rem 1.5rem;}
+  #about{grid-template-columns:1fr;}
+  .hero-stats{position:static;margin-top:2rem;flex-direction:row;gap:2rem;}
+  .metrics-row{grid-template-columns:1fr;}
+  .edu-grid{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;}
+  .footer-links{text-align:left;}
+  #skills,#experience,#education{padding:4rem 1.5rem;}
+  #resume{padding:4rem 1.5rem;}
+}
+</style>
 </head>
 <body>
+<canvas id="bg-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
 
-    <div class="box">
-        <h1>🚀 DevOps Capstone Project</h1>
-        <h2>✅ Production Release</h2>
-        <p>Application deployed successfully using:</p>
-        <p><b>Git • Jenkins • Docker</b></p>
-        <p>Branch: <b>master</b></p>
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">SD<span>.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#resume">Resume</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    <span>Available for Opportunities</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main>
+<section id="hero">
+  <div class="hero-label">DevSecOps Engineer</div>
+  <h1 class="hero-name glitch" data-text="SHREENIVAS">
+    SHREE<span class="accent">NIVAS</span>
+  </h1>
+  <h1 class="hero-name" style="margin-top:-0.1em;font-size:clamp(1.5rem,4vw,3rem);font-weight:400;color:var(--text2);">DUSA</h1>
+  <div class="hero-title" style="margin-top:1.2rem;">
+    <span class="tag">AWS</span>
+    <span class="tag">GCP</span>
+    <span class="tag">Kubernetes</span>
+    <span class="tag">Terraform</span>
+    <span class="tag">CI/CD</span>
+    <span class="tag">DevSecOps</span>
+  </div>
+
+  <div class="terminal-box reveal">
+    <div class="term-header">
+      <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+      <span class="term-path">~/shreenivas@devsecops:~$</span>
+    </div>
+    <div class="term-line"><span class="cmd">$ whoami</span></div>
+    <div class="term-line"><span class="val">→ DevSecOps Engineer | 2+ yrs | India</span></div>
+    <div class="term-line"><span class="cmd">$ kubectl get achievements --all-namespaces</span></div>
+    <div class="term-line"><span class="val">→ Build time ↓64%</span> <span class="cmt"># Docker layer caching</span></div>
+    <div class="term-line"><span class="val">→ Alert noise ↓80%</span> <span class="cmt"># Prometheus + Alertmanager</span></div>
+    <div class="term-line"><span class="val">→ Tag collisions ↓100%</span> <span class="cmt"># SHA-based image tagging</span></div>
+    <div class="term-line"><span class="cmd">$ _<span class="cursor-blink"></span></span></div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#experience" class="btn btn-primary">
+      <svg viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M8 1L15 8L8 15M1 8H15" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      View Experience
+    </a>
+    <a href="https://linkedin.com/in/shreenivas-dusa-70aa99160" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+    <a href="mailto:shrinivas1346@gmail.com" class="btn btn-secondary">Get In Touch</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num" data-count="64">0</div>
+      <div class="stat-label">% Build Time Cut</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="80">0</div>
+      <div class="stat-label">% Alert Noise Down</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="2">0</div>
+      <div class="stat-label">+ Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="position:relative;">
+  <div class="sec-bg-num">01</div>
+  <div class="section-header reveal">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-text reveal">
+    <p>I'm a <span class="highlight">DevSecOps Engineer</span> with 2+ years of hands-on experience building secure, scalable cloud infrastructure across <span class="highlight">AWS</span> and <span class="highlight">GCP</span>. I specialize in Kubernetes orchestration on EKS and GKE, CI/CD automation, and embedding security directly into delivery pipelines.</p>
+    <p>I don't just keep the lights on — I make systems measurably faster and quieter. I've cut Docker build times by <span class="highlight">64%</span>, slashed nightly alert noise by <span class="highlight">80%</span>, and eliminated 100% of image tag collision failures across GCR.</p>
+    <p>My philosophy: <span class="highlight">security is not a gate, it's a lane in your pipeline</span>. From Trivy CVE scanning in CI to IAM Access Analyzer refactoring and Workload Identity bindings — I bake compliance into the development loop.</p>
+    <p>Currently pursuing a <span class="highlight">BCA in Cloud Computing & Cyber Security</span> at Amity University alongside an Executive PG at IIT Roorkee's iHub DivyaSampark.</p>
+    <div style="margin-top:1.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <div style="font-size:0.7rem;color:var(--text2);">
+        <span style="color:var(--cyan);">✉</span> shrinivas1346@gmail.com
+      </div>
+      <div style="font-size:0.7rem;color:var(--text2);">
+        <span style="color:var(--cyan);">✆</span> +91-7400122736
+      </div>
+      <div style="font-size:0.7rem;color:var(--text2);">
+        <span style="color:var(--cyan);">⌖</span> India
+      </div>
+    </div>
+  </div>
+  <div class="about-card reveal">
+    <div style="font-size:0.65rem;color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;">DevOps Pipeline</div>
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="pipe-icon">01</div>
+        <div class="pipe-text">
+          <div class="pipe-name">Code & Commit</div>
+          <div class="pipe-sub">Git, GitHub, GitLab — SHA-tagged</div>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-icon">02</div>
+        <div class="pipe-text">
+          <div class="pipe-name">Build & Scan</div>
+          <div class="pipe-sub">Jenkins, Docker, Trivy CVE blocking</div>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-icon">03</div>
+        <div class="pipe-text">
+          <div class="pipe-name">Test & Quality</div>
+          <div class="pipe-sub">SonarQube, Veracode, OWASP</div>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-icon">04</div>
+        <div class="pipe-text">
+          <div class="pipe-name">Deploy</div>
+          <div class="pipe-sub">Helm, EKS/GKE, Terraform IaC</div>
+        </div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-icon">05</div>
+        <div class="pipe-text">
+          <div class="pipe-name">Monitor & Alert</div>
+          <div class="pipe-sub">Prometheus, Grafana, Alertmanager</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Technical Stack</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-top">
+        <div class="skill-icon">☁</div>
+        <div class="skill-cat">Cloud Platforms</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS EC2</span>
+        <span class="skill-tag">EKS</span>
+        <span class="skill-tag">RDS</span>
+        <span class="skill-tag">S3</span>
+        <span class="skill-tag">IAM</span>
+        <span class="skill-tag">WAF</span>
+        <span class="skill-tag">CloudTrail</span>
+        <span class="skill-tag">CloudWatch</span>
+        <span class="skill-tag">KMS</span>
+        <span class="skill-tag">GKE</span>
+        <span class="skill-tag">Cloud Run</span>
+        <span class="skill-tag">Cloud SQL</span>
+        <span class="skill-tag">Cloud Armor</span>
+        <span class="skill-tag">Secret Manager</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-top">
+        <div class="skill-icon">⚙</div>
+        <div class="skill-cat">Infrastructure as Code</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Terraform</span>
+        <span class="skill-tag">Ansible</span>
+        <span class="skill-tag">CloudFormation</span>
+        <span class="skill-tag">Helm Charts</span>
+        <span class="skill-tag">Launch Templates</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-top">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-cat">CI/CD Tools</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">GitLab CI</span>
+        <span class="skill-tag">Bitbucket Pipelines</span>
+        <span class="skill-tag">Artifactory</span>
+        <span class="skill-tag">SonarQube</span>
+        <span class="skill-tag">Veracode</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-top">
+        <div class="skill-icon">◈</div>
+        <div class="skill-cat">Containers & Orchestration</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">EKS</span>
+        <span class="skill-tag">GKE</span>
+        <span class="skill-tag">Helm</span>
+        <span class="skill-tag">kubectl</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-top">
+        <div class="skill-icon">🔒</div>
+        <div class="skill-cat">Security & DevSecOps</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Trivy</span>
+        <span class="skill-tag">RBAC</span>
+        <span class="skill-tag">Cloud Armor</span>
+        <span class="skill-tag">AWS WAF</span>
+        <span class="skill-tag">Okta</span>
+        <span class="skill-tag">Keycloak</span>
+        <span class="skill-tag">SAML 2.0</span>
+        <span class="skill-tag">OAuth 2.0</span>
+        <span class="skill-tag">SSO</span>
+        <span class="skill-tag">Burp Suite</span>
+        <span class="skill-tag">Nessus</span>
+        <span class="skill-tag">OWASP Top 10</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-top">
+        <div class="skill-icon">📈</div>
+        <div class="skill-cat">Monitoring & Scripting</div>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Prometheus</span>
+        <span class="skill-tag">Grafana</span>
+        <span class="skill-tag">Alertmanager</span>
+        <span class="skill-tag">CloudWatch</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Bash</span>
+        <span class="skill-tag">PowerShell</span>
+        <span class="skill-tag">Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics-row reveal">
+    <div class="metric-card">
+      <div class="metric-val">64%</div>
+      <div class="metric-desc">Docker build time reduction<br/>14 min → 5 min via layer caching</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">80%</div>
+      <div class="metric-desc">Alert noise reduction<br/>30+ nightly alerts → under 5</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">100%</div>
+      <div class="metric-desc">Tag collision failures eliminated<br/>commit-SHA tagging in GCR</div>
+    </div>
+  </div>
+
+  <div class="exp-timeline">
+    <!-- HDFC ERGO -->
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-date">Sep 2024 — Jan 2025 · Contractual</div>
+      <div class="exp-title">DevOps Engineer / DevSecOps Engineer</div>
+      <div class="exp-company">HDFC ERGO General Insurance <span class="via">via MITS Consultant Pvt Ltd</span></div>
+      <ul class="exp-bullets">
+        <li>Built Jenkins CI/CD pipelines for 6 GKE microservices using Helm. Eliminated 100% of Docker image tag-collision failures in GCR by enforcing commit-SHA tagging in Jenkinsfile.</li>
+        <li>Deployed DEV, UAT, and QA environments on GCP with Terraform IaC — managed GKE clusters, Cloud Run, Cloud SQL, Load Balancer, CDN, Secret Manager, and VMs.</li>
+        <li>Eliminated OOMKilled pod crashes in GKE by profiling memory with <code>kubectl top</code> and setting correct resource limits in Helm chart values per service.</li>
+        <li>Migrated hardcoded app secrets from Git to GCP Secret Manager with Workload Identity bindings. Enabled secret rotation across 6 services without redeployment.</li>
+        <li>Tuned Cloud Armor WAF rules after false positives blocked partner API traffic — restored connectivity within 2 hours using Cloud Logging and path-specific allowlists.</li>
+        <li>Enforced Kubernetes RBAC, integrated Trivy to block CRITICAL CVE images in CI, and configured least-privilege IAM with VPC firewall rules and Cloud Audit Logs.</li>
+      </ul>
+      <div>
+        <span class="exp-tag">GKE</span>
+        <span class="exp-tag">GCP</span>
+        <span class="exp-tag">Terraform</span>
+        <span class="exp-tag">Helm</span>
+        <span class="exp-tag">Jenkins</span>
+        <span class="exp-tag">Trivy</span>
+        <span class="exp-tag">Cloud Armor</span>
+        <span class="exp-tag">Secret Manager</span>
+      </div>
     </div>
 
+    <!-- FAB MONEY -->
+    <div class="exp-item reveal">
+      <div class="exp-dot"></div>
+      <div class="exp-date">Feb 2023 — Jul 2024 · 15-Month Internship + 3 Months Full-Time</div>
+      <div class="exp-title">Executive — Information Technology</div>
+      <div class="exp-company">Fab Money Technologies <span class="via">| Pepper Money India</span></div>
+      <ul class="exp-bullets">
+        <li>Managed Jenkins and GitLab CI pipelines on AWS EKS. Reduced build time from 14 minutes to 5 minutes (64% faster) by adding Docker layer caching and restructuring Dockerfiles.</li>
+        <li>Fixed EKS node NotReady failures during scale-out — traced root cause to deprecated AMI with incompatible kubelet versions and standardized all 3 node groups via Terraform launch templates.</li>
+        <li>Refactored an over-permissioned IAM role with AdministratorAccess to a least-privilege policy using IAM Access Analyzer across EC2, RDS, EKS, and S3.</li>
+        <li>Automated OpenVPN server setup using Terraform and Ansible on EC2. Added cron-driven shell script to send Slack alerts 30 days before TLS certificate expiry — stopping unplanned outages.</li>
+        <li>Implemented SSO with Okta and Keycloak using SAML 2.0 and OAuth 2.0. Fixed a post-migration redirect loop by correcting the ACS URL mismatch in Keycloak SP metadata.</li>
+        <li>Deployed Prometheus and Grafana for EKS monitoring — cut nightly alerts from 30+ to under 5 (80% drop) using Alertmanager routing trees and Grafana SLO dashboards.</li>
+      </ul>
+      <div>
+        <span class="exp-tag">EKS</span>
+        <span class="exp-tag">AWS</span>
+        <span class="exp-tag">GitLab CI</span>
+        <span class="exp-tag">Prometheus</span>
+        <span class="exp-tag">Grafana</span>
+        <span class="exp-tag">Okta</span>
+        <span class="exp-tag">Keycloak</span>
+        <span class="exp-tag">Ansible</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div>
+      <div style="font-size:0.65rem;color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;">Education</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="edu-card reveal">
+          <div class="edu-year">2023 — 2026</div>
+          <div class="edu-degree">BCA — Cloud Computing & Cyber Security</div>
+          <div class="edu-inst">Amity University</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2022 — 2023</div>
+          <div class="edu-degree">Diploma in Cloud Computing</div>
+          <div class="edu-inst">Jetking Infotrain Ltd. (Pune University)</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-year">2025 — 2026</div>
+          <div class="edu-degree">AWS Architect Course & DevOps Training</div>
+          <div class="edu-inst">IntelliPaat</div>
+        </div>
+        <div class="edu-card reveal" style="border-color:rgba(0,255,213,0.2);">
+          <div class="edu-year">2025 — 2026</div>
+          <div class="edu-degree">Executive PG in Cloud Computing</div>
+          <div class="edu-inst">iHub DivyaSampark, IIT Roorkee — AWS, DevSecOps, Kubernetes, Terraform, Ansible, Azure DevOps, ELK Stack</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.65rem;color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;">Certifications</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="cert-card reveal">
+          <div class="cert-name">ISCP — Information Security Certified Professional</div>
+          <div class="cert-issuer">Kratikal · 2022</div>
+          <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="skill-tag">Pen Testing</span>
+            <span class="skill-tag">Nmap</span>
+            <span class="skill-tag">Metasploit</span>
+            <span class="skill-tag">SQLmap</span>
+            <span class="skill-tag">Linux Exploits</span>
+            <span class="skill-tag">Networking</span>
+          </div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-name">Executive PG — Cloud Computing</div>
+          <div class="cert-issuer">iHub DivyaSampark, IIT Roorkee · 2026</div>
+          <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">DevSecOps</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">ELK Stack</span>
+            <span class="skill-tag">Azure DevOps</span>
+          </div>
+        </div>
+        <!-- Contact box -->
+        <div class="about-card reveal" style="margin-top:0.5rem;">
+          <div style="font-size:0.65rem;color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;font-size:0.75rem;">
+            <a href="mailto:shrinivas1346@gmail.com" style="color:var(--text2);text-decoration:none;display:flex;gap:0.6rem;align-items:center;">
+              <span style="color:var(--cyan);font-size:0.65rem;">✉</span>shrinivas1346@gmail.com
+            </a>
+            <a href="tel:+917400122736" style="color:var(--text2);text-decoration:none;display:flex;gap:0.6rem;align-items:center;">
+              <span style="color:var(--cyan);font-size:0.65rem;">✆</span>+91 7400122736
+            </a>
+            <a href="https://linkedin.com/in/shreenivas-dusa-70aa99160" target="_blank" style="color:var(--text2);text-decoration:none;display:flex;gap:0.6rem;align-items:center;">
+              <span style="color:var(--cyan);font-size:0.65rem;">in</span>linkedin.com/in/shreenivas-dusa-70aa99160
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME DOWNLOAD -->
+<section id="resume">
+  <div class="resume-label">// Download</div>
+  <h2 class="resume-title">Get My Resume</h2>
+  <p class="resume-sub">One click to download my full DevSecOps resume as a PDF.</p>
+
+  <a id="download-link" href="#" download="Shreenivas_Dusa_DevSecOps_Resume.pdf" class="download-btn" target="_blank">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15V3M12 15l-4-4M12 15l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+    </svg>
+    Download Resume PDF
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-info">
+    <div class="name">Shreenivas Dusa</div>
+    <div class="role">DevSecOps Engineer · AWS · GCP · Kubernetes</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:shrinivas1346@gmail.com">shrinivas1346@gmail.com</a>
+    <a href="https://linkedin.com/in/shreenivas-dusa-70aa99160" target="_blank">LinkedIn</a>
+    <a href="tel:+917400122736">+91 7400122736</a>
+  </div>
+  <div class="footer-copy">
+    <span>© 2025 Shreenivas Dusa. Built with precision, secured by design.</span>
+    <span style="color:var(--text3);">DevSecOps · Cloud · Security</span>
+  </div>
+</footer>
+</main>
+
+<script>
+/* ============================================================
+   BACKEND CONFIG — Only change this line to update resume URL
+   Can be a local path, S3 URL, CDN link, or any public URL
+   ============================================================ */
+const RESUME_URL = 'resume.pdf';
+document.getElementById('download-link').href = RESUME_URL;
+/* ============================================================ */
+
+/* CURSOR */
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx-4+'px';cursor.style.top=my-4+'px';
+});
+function animRing(){
+  rx+=(mx-rx-16)*0.15;ry+=(my-ry-16)*0.15;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}animRing();
+document.querySelectorAll('a,button,.btn,.skill-tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='scale(2)';
+    ring.style.width='48px';ring.style.height='48px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='scale(1)';
+    ring.style.width='32px';ring.style.height='32px';
+  });
+});
+
+/* CANVAS PARTICLES */
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',()=>{resize();init();});
+function Particle(){
+  this.x=Math.random()*W;this.y=Math.random()*H;
+  this.vx=(Math.random()-0.5)*0.3;this.vy=(Math.random()-0.5)*0.3;
+  this.r=Math.random()*1.5+0.3;this.a=Math.random()*0.5+0.1;
+  this.life=Math.random()*200+100;this.age=0;
+}
+function init(){
+  particles=[];
+  for(let i=0;i<120;i++)particles.push(new Particle());
+}
+init();
+function drawLine(a,b){
+  const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+  if(d>150)return;
+  ctx.strokeStyle=`rgba(0,255,213,${0.06*(1-d/150)})`;
+  ctx.lineWidth=0.5;ctx.beginPath();
+  ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;p.age++;
+    if(p.age>p.life||p.x<0||p.x>W||p.y<0||p.y>H){
+      particles[i]=new Particle();return;
+    }
+    ctx.fillStyle=`rgba(0,255,213,${p.a})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    for(let j=i+1;j<particles.length;j++)drawLine(p,particles[j]);
+  });
+  requestAnimationFrame(animate);
+}animate();
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* COUNT UP */
+function countUp(el,target){
+  let n=0,step=Math.ceil(target/40);
+  const t=setInterval(()=>{
+    n=Math.min(n+step,target);
+    el.textContent=n;
+    if(n>=target)clearInterval(t);
+  },30);
+}
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-count]').forEach(el=>{
+        countUp(el,parseInt(el.dataset.count));
+      });
+      statObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+document.getElementById('hero')&&statObs.observe(document.getElementById('hero'));
+
+/* TERMINAL TYPE EFFECT */
+const termLines=document.querySelectorAll('.term-line');
+termLines.forEach((line,i)=>{
+  line.style.opacity='0';
+  setTimeout(()=>{
+    line.style.transition='opacity 0.3s';
+    line.style.opacity='1';
+  },300+i*200);
+});
+</script>
 </body>
 </html>
